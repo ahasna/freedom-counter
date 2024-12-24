@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Count Up Timer</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Amiri&display=swap'); /* Beautiful Arabic Font */
+
+        body {
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: url('background.jpg') no-repeat center center fixed;
+            background-size: cover;
+            backdrop-filter: blur(10px);
+            color: #fff;
+            text-align: center;
+        }
+        .timer {
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            background: rgba(0, 0, 0, 0.5);
+            padding: 20px 40px;
+            border-radius: 12px;
+        }
+        .timer h1 {
+            margin: 0;
+            font-size: 4rem; /* Increased font size */
+        }
+        .timer p {
+            margin: 10px 0 0;
+            font-size: 2rem; /* Increased font size */
+        }
+
+        .question {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 1.5rem;
+        }
+
+        .start-button {
+            margin-top: 10px;
+            padding: 10px 20px;
+            font-size: 1.2rem;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .start-button:hover {
+            background-color: rgba(0, 0, 0, 0.9);
+        }
+
+        .video-container {
+            display: none;
+            margin-top: 20px;
+        }
+
+        footer {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px 20px;
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            font-size: 1rem;
+            color: #fff;
+            text-align: center;
+            box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        footer div {
+            margin-top: 10px;
+        }
+
+        .facebook-icon {
+            margin-top: 10px;
+        }
+
+        .facebook-icon img {
+            width: 24px;
+            height: 24px;
+            vertical-align: middle;
+        }
+
+        .arabic {
+            font-family: 'Amiri', serif;
+            direction: rtl;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+    <div class="timer">
+        <h2 id="description">سوريا حرة منذ</h2>
+        <h1 id="time">0 Seconds</h1>
+    </div>
+
+    <div class="question">
+        <p>هل تتذكر متى بدأ هذا العداد؟</p>
+        <button class="start-button" onclick="showVideo()">عرض الفيديو</button>
+    </div>
+
+    <div class="video-container" id="video-container">
+        <video controls width="600" id="video-player">
+            <source src="free-syria.mp4" type="video/mp4">
+            متصفحك لا يدعم تشغيل الفيديو.
+        </video>
+    </div>
+
+    <footer>
+        <p> أُنشئت هذه الصفحة بحب وحرية بواسطة <strong>صفحة قطنا الآن</strong></p>
+        <div id="footer-date"></div>
+        <div class="facebook-icon">
+            <a href="https://www.facebook.com/qatananow" target="_blank">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" alt="Facebook">
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        // Set the starting date and time in UTC (December 8, 2024, 03:18:00 UTC - December 8, 2024, 06:18:00 Damascus Time)
+        const startDate = new Date(Date.UTC(2024, 11, 8, 3, 18, 0));
+
+        const translations = {
+            ar: {
+                description: "سوريا حرة منذ",
+                months: ["كانون الثاني", "شباط", "آذار", "نيسان", "أيار", "حزيران", "تموز", "آب", "أيلول", "تشرين الأول", "تشرين الثاني", "كانون الأول"],
+                units: {
+                    year: ["سنة", "سنتان", "سنوات", "سنة"],
+                    day: ["يوم", "يومان", "أيام", "يوماً"],
+                    hour: ["ساعة", "ساعتان", "ساعات", "ساعة"],
+                    minute: ["دقيقة", "دقيقتان", "دقائق", "دقيقة"],
+                    second: ["ثانية", "ثانيتان", "ثواني", "ثانية"]
+                }
+            }
+        };
+
+        function convertToHindiNumerals(number) {
+            return number.toString().replace(/[0-9]/g, (digit) => '٠١٢٣٤٥٦٧٨٩'[digit]);
+        }
+
+        function getArabicPluralForm(count, forms) {
+            if (count === 1) return forms[0];
+            if (count === 2) return forms[1];
+            if (count >= 3 && count <= 10) return forms[2];
+            return forms[3];
+        }
+
+        function updateTime() {
+            const now = new Date();
+            const nowUTC = new Date(Date.UTC(
+                now.getUTCFullYear(),
+                now.getUTCMonth(),
+                now.getUTCDate(),
+                now.getUTCHours(),
+                now.getUTCMinutes(),
+                now.getUTCSeconds()
+            ));
+
+            const elapsed = nowUTC - startDate;
+
+            const years = Math.floor(elapsed / (1000 * 60 * 60 * 24 * 365));
+            const days = Math.floor((elapsed % (1000 * 60 * 60 * 24 * 365)) / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((elapsed % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((elapsed % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((elapsed % (1000 * 60)) / 1000);
+
+            const t = translations.ar.units;
+
+            let formattedTime = '';
+
+            if (years > 0) {
+                formattedTime += `${convertToHindiNumerals(years)} ${getArabicPluralForm(years, t.year)}, `;
+            }
+            if (days > 0) {
+                formattedTime += `${convertToHindiNumerals(days)} ${getArabicPluralForm(days, t.day)}, `;
+            }
+            if (hours > 0) {
+                formattedTime += `${convertToHindiNumerals(hours)} ${getArabicPluralForm(hours, t.hour)}, `;
+            }
+            if (minutes > 0) {
+                formattedTime += `${convertToHindiNumerals(minutes)} ${getArabicPluralForm(minutes, t.minute)}, `;
+            }
+            formattedTime += `${convertToHindiNumerals(seconds)} ${getArabicPluralForm(seconds, t.second)}`;
+
+            document.getElementById('time').textContent = formattedTime;
+        }
+
+        function updateFooterDate() {
+            const now = new Date();
+            const day = convertToHindiNumerals(now.getDate());
+            const month = translations.ar.months[now.getMonth()];
+            const year = convertToHindiNumerals(now.getFullYear());
+
+            const formattedDate = `${day} ${month} ${year}`;
+            document.getElementById('footer-date').textContent = formattedDate;
+        }
+
+        function showVideo() {
+            const videoContainer = document.getElementById('video-container');
+            const videoPlayer = document.getElementById('video-player');
+            videoContainer.style.display = 'block';
+
+            videoPlayer.onended = function () {
+                videoContainer.style.display = 'none';
+            };
+        }
+
+        // Update time every second
+        setInterval(() => {
+            updateTime();
+            updateFooterDate();
+        }, 1000);
+
+        // Initialize the time and footer
+        updateTime();
+        updateFooterDate();
+    </script>
+</body>
+</html>
