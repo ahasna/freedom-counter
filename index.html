@@ -148,12 +148,37 @@
         direction: rtl;
         text-align: right;
       }
+
+      .language-selector {
+        margin: 20px 0;
+      }
+      
+      .lang-button {
+        padding: 8px 16px;
+        margin: 0 5px;
+        background-color: rgba(0, 0, 0, 0.7);
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 1rem;
+      }
+      
+      .lang-button:hover {
+        background-color: rgba(0, 0, 0, 0.9);
+      }
     </style>
   </head>
   <body>
     <div class="timer">
       <h2 id="description">سوريا حرة منذ</h2>
       <h1 id="time">0 Seconds</h1>
+    </div>
+
+    <div class="language-selector">
+      <button onclick="changeLanguage('ar')" class="lang-button">عربي</button>
+      <button onclick="changeLanguage('en')" class="lang-button">English</button>
+      <button onclick="changeLanguage('de')" class="lang-button">Deutsch</button>
     </div>
 
     <div class="question">
@@ -188,6 +213,10 @@
       const translations = {
         ar: {
           description: "سوريا حرة منذ",
+          question: "هل تتذكر متى بدأ هذا العداد؟",
+          showVideo: "عرض الفيديو",
+          footer: "أُنشئت هذه الصفحة بحب وحرية بواسطة",
+          page: "صفحة قطنا الآن",
           months: [
             "كانون الثاني",
             "شباط",
@@ -210,7 +239,66 @@
             second: ["ثانية", "ثانيتان", "ثواني", "ثانية"],
           },
         },
+        en: {
+          description: "Syria has been free for",
+          question: "Do you remember when this counter started?",
+          showVideo: "Show Video",
+          footer: "This page was created with love and freedom by",
+          page: "Qatana Now Page",
+          months: [
+            "January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December"
+          ],
+          units: {
+            year: ["year", "years"],
+            day: ["day", "days"],
+            hour: ["hour", "hours"],
+            minute: ["minute", "minutes"],
+            second: ["second", "seconds"]
+          }
+        },
+        de: {
+          description: "Syrien ist frei seit",
+          question: "Erinnern Sie sich, wann dieser Zähler begann?",
+          showVideo: "Video ansehen",
+          footer: "Diese Seite wurde mit Liebe und Freiheit erstellt von",
+          page: "Qatana Now Seite",
+          months: [
+            "Januar", "Februar", "März", "April", "Mai", "Juni",
+            "Juli", "August", "September", "Oktober", "November", "Dezember"
+          ],
+          units: {
+            year: ["Jahr", "Jahre"],
+            day: ["Tag", "Tage"],
+            hour: ["Stunde", "Stunden"],
+            minute: ["Minute", "Minuten"],
+            second: ["Sekunde", "Sekunden"]
+          }
+        }
       };
+
+      let currentLanguage = 'ar';
+
+      function changeLanguage(lang) {
+        currentLanguage = lang;
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        
+        // Update UI text
+        document.getElementById('description').textContent = translations[lang].description;
+        document.querySelector('.question p').textContent = translations[lang].question;
+        document.querySelector('.start-button').textContent = translations[lang].showVideo;
+        
+        const footerText = document.querySelector('footer p');
+        footerText.textContent = `${translations[lang].footer} `;
+        const strong = document.createElement('strong');
+        strong.textContent = translations[lang].page;
+        footerText.appendChild(strong);
+        
+        // Update time display
+        updateTime();
+        updateFooterDate();
+      }
 
       function convertToHindiNumerals(number) {
         return number
@@ -250,42 +338,59 @@
         const minutes = Math.floor((elapsed % (1000 * 60 * 60)) / (1000 * 60));
         const seconds = Math.floor((elapsed % (1000 * 60)) / 1000);
 
-        const t = translations.ar.units;
+        const t = translations[currentLanguage].units;
 
-        let formattedTime = "";
-
-        if (years > 0) {
+        let formattedTime = '';
+        const lang = translations[currentLanguage];
+        
+        if (currentLanguage === 'ar') {
+          if (years > 0) {
+            formattedTime += `${convertToHindiNumerals(
+              years
+            )} ${getArabicPluralForm(years, t.year)}, `;
+          }
+          if (days > 0) {
+            formattedTime += `${convertToHindiNumerals(
+              days
+            )} ${getArabicPluralForm(days, t.day)}, `;
+          }
+          if (hours > 0) {
+            formattedTime += `${convertToHindiNumerals(
+              hours
+            )} ${getArabicPluralForm(hours, t.hour)}, `;
+          }
+          if (minutes > 0) {
+            formattedTime += `${convertToHindiNumerals(
+              minutes
+            )} ${getArabicPluralForm(minutes, t.minute)}, `;
+          }
           formattedTime += `${convertToHindiNumerals(
-            years
-          )} ${getArabicPluralForm(years, t.year)}, `;
+            seconds
+          )} ${getArabicPluralForm(seconds, t.second)}`;
+        } else {
+          if (years > 0) {
+            formattedTime += `${years} ${years === 1 ? lang.units.year[0] : lang.units.year[1]}, `;
+          }
+          if (days > 0) {
+            formattedTime += `${days} ${days === 1 ? lang.units.day[0] : lang.units.day[1]}, `;
+          }
+          if (hours > 0) {
+            formattedTime += `${hours} ${hours === 1 ? lang.units.hour[0] : lang.units.hour[1]}, `;
+          }
+          if (minutes > 0) {
+            formattedTime += `${minutes} ${minutes === 1 ? lang.units.minute[0] : lang.units.minute[1]}, `;
+          }
+          formattedTime += `${seconds} ${seconds === 1 ? lang.units.second[0] : lang.units.second[1]}`;
         }
-        if (days > 0) {
-          formattedTime += `${convertToHindiNumerals(
-            days
-          )} ${getArabicPluralForm(days, t.day)}, `;
-        }
-        if (hours > 0) {
-          formattedTime += `${convertToHindiNumerals(
-            hours
-          )} ${getArabicPluralForm(hours, t.hour)}, `;
-        }
-        if (minutes > 0) {
-          formattedTime += `${convertToHindiNumerals(
-            minutes
-          )} ${getArabicPluralForm(minutes, t.minute)}, `;
-        }
-        formattedTime += `${convertToHindiNumerals(
-          seconds
-        )} ${getArabicPluralForm(seconds, t.second)}`;
 
         document.getElementById("time").textContent = formattedTime;
       }
 
       function updateFooterDate() {
         const now = new Date();
-        const day = convertToHindiNumerals(now.getDate());
-        const month = translations.ar.months[now.getMonth()];
-        const year = convertToHindiNumerals(now.getFullYear());
+        const day = currentLanguage === 'ar' ? convertToHindiNumerals(now.getDate()) : now.getDate();
+        const month = translations[currentLanguage].months[now.getMonth()];
+        const year = currentLanguage === 'ar' ? convertToHindiNumerals(now.getFullYear()) : now.getFullYear();
 
         const formattedDate = `${day} ${month} ${year}`;
         document.getElementById("footer-date").textContent = formattedDate;
