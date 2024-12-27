@@ -8,23 +8,23 @@
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://qatananow.net/" />
+    <meta property="og:url" content="https://freesyriacounter.org/" />
     <meta property="og:title" content="💚 Syria Freedom Counter - عداد حرية سوريا 💚" />
     <meta
       property="og:description"
       content="🙏 الحمد لله الذي أحيانا لنشهد نصف قرن من الظلم والطغيان يولّي إلى غير رجعة"
     />
-    <meta property="og:image" content="https://qatananow.net/preview.png" />
+    <meta property="og:image" content="https://freesyriacounter.org/preview.png" />
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://qatananow.net/" />
+    <meta property="twitter:url" content="https://freesyriacounter.org/" />
     <meta property="twitter:title" content="💚 Syria Freedom Counter - عداد حرية سوريا 💚" />
     <meta
       property="twitter:description"
       content="🙏 الحمد لله الذي أحيانا لنشهد نصف قرن من الظلم والطغيان يولّي إلى غير رجعة"
     />
-    <meta property="twitter:image" content="https://qatananow.net/preview.png" />
+    <meta property="twitter:image" content="https://freesyriacounter.org/preview.png" />
 
     <style>
       @import url("https://fonts.googleapis.com/css2?family=Amiri&display=swap");
@@ -33,7 +33,7 @@
         font-family: "Arial", sans-serif;
         display: flex;
         flex-direction: column;
-        justify-content: center;
+        justify-content: space-between;
         align-items: center;
         min-height: 100vh;
         margin: 0;
@@ -42,8 +42,18 @@
         backdrop-filter: blur(10px);
         color: #fff;
         text-align: center;
-        padding: 20px;
+        padding: 0;
         box-sizing: border-box;
+      }
+
+      .main-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        padding: 20px;
       }
 
       .timer {
@@ -113,25 +123,28 @@
       footer {
         background: rgba(0, 0, 0, 0.7);
         padding: 10px 20px;
-        position: relative;
         width: 100%;
         font-size: clamp(0.8rem, 2vw, 1rem);
         color: #fff;
         text-align: center;
         box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.2);
         box-sizing: border-box;
-        margin-top: 30px;
+        margin: 0;
+      }
+
+      .facebook-icon {
+        padding: 10px 0;
       }
 
       .facebook-icon img {
-        width: clamp(20px, 5vw, 24px);
+        width: clamp(24px, 6vw, 32px);
         height: auto;
         vertical-align: middle;
       }
 
       @media (max-width: 480px) {
         body {
-          padding: 10px;
+          padding: 0;
         }
 
         .timer {
@@ -170,27 +183,29 @@
     </style>
   </head>
   <body>
-    <div class="timer">
-      <h2 id="description">سوريا حرة منذ</h2>
-      <h1 id="time">0 Seconds</h1>
-    </div>
+    <div class="main-content">
+      <div class="timer">
+        <h2 id="description">سوريا حرة منذ</h2>
+        <h1 id="time">0 Seconds</h1>
+      </div>
 
-    <div class="language-selector">
-      <button onclick="changeLanguage('ar')" class="lang-button">عربي</button>
-      <button onclick="changeLanguage('en')" class="lang-button">English</button>
-      <button onclick="changeLanguage('de')" class="lang-button">Deutsch</button>
-    </div>
+      <div class="language-selector">
+        <button onclick="changeLanguage('ar')" class="lang-button">عربي</button>
+        <button onclick="changeLanguage('en')" class="lang-button">English</button>
+        <button onclick="changeLanguage('de')" class="lang-button">Deutsch</button>
+      </div>
 
-    <div class="question">
-      <p>هل تتذكر متى بدأ هذا العداد؟</p>
-      <button class="start-button" onclick="showVideo()">عرض الفيديو</button>
-    </div>
+      <div class="question">
+        <p>هل تتذكر متى بدأ هذا العداد؟</p>
+        <button class="start-button" onclick="showVideo()">عرض الفيديو</button>
+      </div>
 
-    <div class="video-container" id="video-container">
-      <video controls width="600" id="video-player">
-        <source src="free-syria.mp4" type="video/mp4" />
-        متصفحك لا يدعم تشغيل الفيديو.
-      </video>
+      <div class="video-container" id="video-container">
+        <video controls width="600" id="video-player">
+          <source src="free-syria.mp4" type="video/mp4" />
+          متصفحك لا يدعم تشغيل الفيديو.
+        </video>
+      </div>
     </div>
 
     <footer>
