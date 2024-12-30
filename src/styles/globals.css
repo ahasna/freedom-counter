@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom blurry background class */
+.bg-blur {
+  @apply min-h-screen w-screen              /* Full viewport width & height */
+           flex flex-col items-center       /* Flex container, column layout, centered items */
+           justify-between                  /* Space between top and bottom (push footer down) */
+           text-white text-center           /* White text, center alignment */
+           overflow-x-hidden;              /* Prevent horizontal scroll if needed */
+
+  background: url('/background.jpg') no-repeat center center fixed; /* Your original background */
+  background-size: cover;
+
+  /* The blur effect (only works if something is behind it).
+     In many browsers, the element or a parent must have some transparency
+     for backdrop-filter to show blur. But this replicates your original. */
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  background-color: rgba(0, 0, 0, 0.3);
+}
