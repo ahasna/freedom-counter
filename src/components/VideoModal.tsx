@@ -26,7 +26,7 @@ const VideoModal = () => {
             controls
             onEnded={handleVideoEnded}
           >
-            <source src="/free-syria.mp4" type="video/mp4" />
+            <source src="https://assets.qatananow.net/free-syria.mp4" type="video/mp4" />
             متصفحك لا يدعم تشغيل الفيديو.
           </video>
         </div>
