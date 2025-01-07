@@ -10,7 +10,11 @@ export default function Home() {
     <>
       <Head>
         <title>💚 Syria Freedom Counter 💚</title>
-        <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+        <link
+          rel="icon"
+          type="image/x-icon"
+          href="https://assets.qatananow.net/favicon.ico"
+        />
 
         {/* Open Graph / Facebook */}
         <meta property="og:type" content="website" />
@@ -25,7 +29,7 @@ export default function Home() {
         />
         <meta
           property="og:image"
-          content="https://freesyriacounter.org/preview.png"
+          content="https://assets.qatananow.net/preview.png"
         />
 
         {/* Twitter */}
@@ -41,7 +45,7 @@ export default function Home() {
         />
         <meta
           property="twitter:image"
-          content="https://freesyriacounter.org/preview.png"
+          content="https://assets.qatananow.net/preview.png"
         />
       </Head>
 
@@ -52,7 +56,7 @@ export default function Home() {
       */}
       <div
         className="relative min-h-screen w-full bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: "url('/background.jpg')" }}
+        style={{ backgroundImage: "url('https://assets.qatananow.net/background.jpg')" }}
       >
         {/*
           BLUR OVERLAY:
