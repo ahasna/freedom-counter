@@ -42,7 +42,7 @@ const Footer = () => {
       </div>
       <div className="mt-3">
         <a
-          href="https://www.facebook.com/qatananow"
+          href="https://www.facebook.com/QatanaMediaOffice"
           target="_blank"
           rel="noreferrer"
           className="inline-flex items-center justify-center"
