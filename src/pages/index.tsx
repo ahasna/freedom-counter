@@ -13,7 +13,7 @@ export default function Home() {
         <link
           rel="icon"
           type="image/x-icon"
-          href="https://assets.qatananow.net/favicon.ico"
+          href="/favicon.ico"
         />
 
         {/* Open Graph / Facebook */}
@@ -29,7 +29,7 @@ export default function Home() {
         />
         <meta
           property="og:image"
-          content="https://assets.qatananow.net/preview.png"
+          content="/preview.png"
         />
 
         {/* Twitter */}
@@ -45,7 +45,7 @@ export default function Home() {
         />
         <meta
           property="twitter:image"
-          content="https://assets.qatananow.net/preview.png"
+          content="/preview.png"
         />
       </Head>
 
@@ -56,7 +56,7 @@ export default function Home() {
       */}
       <div
         className="relative min-h-screen w-full bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: "url('https://assets.qatananow.net/background.jpg')" }}
+        style={{ backgroundImage: "url('/background.jpg')" }}
       >
         {/*
           BLUR OVERLAY:

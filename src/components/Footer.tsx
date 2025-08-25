@@ -35,24 +35,18 @@ const Footer = () => {
   return (
     <footer className="w-full bg-black/70 text-white text-center p-4 shadow-inner">
       <p className="text-sm sm:text-base">
-        {t.footer} <strong>{t.page}</strong>
+        {t.footer}{" "}
+        <a
+          href="https://assem.sh"
+          target="_blank"
+          rel="noreferrer"
+          className="font-bold text-white hover:text-blue-400 underline transition-colors duration-200"
+        >
+          {t.page}
+        </a>
       </p>
       <div id="footer-date" className="text-sm mt-2">
         {footerDate}
-      </div>
-      <div className="mt-3">
-        <a
-          href="https://www.facebook.com/QatanaMediaOffice"
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex items-center justify-center"
-        >
-          <img
-            className="w-6 h-6 sm:w-8 sm:h-8"
-            src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg"
-            alt="Facebook"
-          />
-        </a>
       </div>
     </footer>
   );

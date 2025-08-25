@@ -19,7 +19,7 @@ export const translations: Record<string, LanguageDefinition> = {
     question: "هل تتذكر متى بدأ هذا العداد؟",
     showVideo: "عرض الفيديو",
     footer: "أُنشئت هذه الصفحة بحب وحرية بواسطة",
-    page: "صفحة قطنا الآن",
+    page: "عاصم حسنة",
     months: [
       "كانون الثاني",
       "شباط",
@@ -47,7 +47,7 @@ export const translations: Record<string, LanguageDefinition> = {
     question: "Do you remember when this counter started?",
     showVideo: "Show Video",
     footer: "This page was created with love and freedom by",
-    page: "Qatana Now Page",
+    page: "Assem Hasna",
     months: [
       "January",
       "February",
@@ -75,7 +75,7 @@ export const translations: Record<string, LanguageDefinition> = {
     question: "Erinnern Sie sich, wann dieser Zähler begann?",
     showVideo: "Video ansehen",
     footer: "Diese Seite wurde mit Liebe und Freiheit erstellt von",
-    page: "Qatana Now Seite",
+    page: "Assem Hasna",
     months: [
       "Januar",
       "Februar",
